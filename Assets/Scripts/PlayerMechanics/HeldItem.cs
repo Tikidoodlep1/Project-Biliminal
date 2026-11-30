@@ -219,10 +219,10 @@ public class HeldItem : MonoBehaviour
 			ic.enabled = false;
 		}
 
+		Vector3 prefFacing = heldItem.preferredFacingDirection.normalized;
+		Quaternion targetRotation = Quaternion.LookRotation(prefFacing, hand.transform.rotation.eulerAngles);
 		heldItem.gameObject.transform.SetParent(hand.transform, true);
-		Vector3 handAngle = hand.transform.rotation.eulerAngles;
-		Vector3 heldRotation = Vector3.Cross(heldItem.preferredUpDirection, handAngle);
-		heldItem.gameObject.transform.SetPositionAndRotation(hand.transform.position, Quaternion.FromToRotation(handAngle, heldItem.preferredUpDirection));
+		heldItem.gameObject.transform.SetPositionAndRotation(hand.transform.position, targetRotation);
 
 		//Recalculate sceneContainsHoldableItems
 		//sceneIndex = -999;
