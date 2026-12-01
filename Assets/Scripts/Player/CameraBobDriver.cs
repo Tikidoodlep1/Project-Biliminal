@@ -14,9 +14,7 @@ public class CameraBobDriver : MonoBehaviour
 	public float swayDistance = 0.01f;
 
 	private float distTraveled = 0f;
-	private float rand;
 	Vector3 origin;
-	Unity.Mathematics.Random random = new Unity.Mathematics.Random((uint)DateTime.Now.Millisecond);
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -25,7 +23,6 @@ public class CameraBobDriver : MonoBehaviour
 		playerMovement = this.gameObject.GetComponent<PlayerMovementDriver>();
 		camera = GameObject.FindGameObjectWithTag("CameraBob").transform;
 		origin = camera.localPosition;
-		rand = random.NextFloat();
     }
 
     // Update is called once per frame
@@ -37,11 +34,6 @@ public class CameraBobDriver : MonoBehaviour
 		{
 			distTraveled += player.linearVelocity.magnitude * Time.deltaTime * 3f;
 
-			if (distTraveled % 1 < 1)
-			{
-				rand = random.NextFloat();
-			}
-
 			//Cosine wave has twice the period (gap between vertical peaks) of the Sine wave to prevent awkward circles
 			float yOffset = Mathf.Sin(distTraveled) * swayDistance;
 			float xOffset = Mathf.Cos(distTraveled / 2f) * swayDistance;
@@ -50,7 +42,7 @@ public class CameraBobDriver : MonoBehaviour
 			targetPos += yOffset * Vector3.up;
 			targetPos += xOffset * Vector3.right;
 			
-			camera.localPosition = targetPos;
+			camera.localPosition = Vector3.MoveTowards(camera.localPosition, targetPos, Time.deltaTime * 90f);
 		}
 		else
 		{

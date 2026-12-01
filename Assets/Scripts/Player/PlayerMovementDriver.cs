@@ -30,7 +30,7 @@ public class PlayerMovementDriver : MonoBehaviour
 			if (_updframe < _curFrame && player != null)
 			{
 				_updframe = _curFrame;
-				_isGrounded = Physics.Raycast(player.transform.position, Vector3.down, out _groundHit, 1.25f, LayerMask.GetMask(new string[] { "Ground" }));
+				_isGrounded = Physics.SphereCast(player.transform.position, 0.1f, Vector3.down, out _groundHit, 1.25f, LayerMask.GetMask(new string[] { "Ground" }));
 			}
 
 			return _isGrounded;

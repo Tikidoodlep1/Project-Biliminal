@@ -7,7 +7,7 @@ public class PlayerLookCoordinator : MonoBehaviour
 	public float responsiveness = 0.8f;
 	[Range(0.5f, 4f)]
 	public float sensitivity = 2f;
-	[Range(0.0f, 1.0f)]
+	[Range(0.001f, 1.0f)]
 	public float turnTime = 0.1f;
 
 	Rigidbody player;
@@ -19,7 +19,6 @@ public class PlayerLookCoordinator : MonoBehaviour
 	{
 		player = this.gameObject.GetComponent<Rigidbody>();
 
-		//Check https://docs.unity3d.com/6000.1/Documentation/ScriptReference/GameObject.Find.html
 		playerCamera = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<Camera>().transform;
 		cameraSettings = GameObject.FindGameObjectWithTag("ActiveCamera").GetComponent<CinemachineInputAxisController>();
 
@@ -51,22 +50,22 @@ public class PlayerLookCoordinator : MonoBehaviour
 	}
 
 	//Done on Update instead of FixedUpdate because it only affects visual objects, not physics related.
-	void Update()
+	void FixedUpdate()
 	{
 		//Get the y axis of our camera rotation for the rotation of the player body on the horizontal axis
 		float y = playerCamera.rotation.eulerAngles.y;
 
 		//No need to rotate if we're already facing the correct direction
-		if (player.transform.eulerAngles.y != y)
+		if (Mathf.Abs(player.transform.eulerAngles.y - y) > 0.5f)
 		{
 			//Set the Euler Angles of the player transform to our rotation vector, which visually rotates our body
 			Vector3 lerpedAngles = Vector3.zero;
 
 			lerpedAngles.x = player.transform.eulerAngles.x;
-			//lerpedAngles.x = Mathf.LerpAngle(player.transform.eulerAngles.x, 0, Time.deltaTime/turnTime);
-			lerpedAngles.y = Mathf.LerpAngle(player.transform.eulerAngles.y, playerCamera.rotation.eulerAngles.y, Time.deltaTime/turnTime);
+			lerpedAngles.y = playerCamera.rotation.eulerAngles.y;
 			lerpedAngles.z = player.transform.eulerAngles.z;
-			//lerpedAngles.z = Mathf.LerpAngle(player.transform.eulerAngles.z, 0, Time.deltaTime/turnTime);
+
+			Quaternion targetRotation = Quaternion.RotateTowards(player.rotation, Quaternion.Euler(lerpedAngles), 1f / turnTime * Time.fixedDeltaTime);
 			player.transform.eulerAngles = lerpedAngles;
 		}
 	}

@@ -2805,7 +2805,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DimensionalRemoteItem
   ItemCooldown: 0.5
-  preferredUpDirection: {x: 0, y: 1, z: 0}
   preferredFacingDirection: {x: 0, y: 0, z: -1}
   rb: {fileID: 1684059004}
 --- !u!54 &1684059004
