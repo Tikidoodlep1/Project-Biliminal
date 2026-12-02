@@ -1,5 +1,4 @@
 using System;
-using Unity.Mathematics;
 using UnityEngine;
 
 public class CameraBobDriver : MonoBehaviour
@@ -14,6 +13,7 @@ public class CameraBobDriver : MonoBehaviour
 	public float swayDistance = 0.01f;
 
 	private float distTraveled = 0f;
+	private float acceleration = 0f;
 	Vector3 origin;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -28,8 +28,7 @@ public class CameraBobDriver : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-		
-		if ((playerMovement.GetCurrentHorizonalState() == MovementStates.WALK || playerMovement.GetCurrentHorizonalState() == MovementStates.SPRINT) 
+		if (playerMovement.GetCurrentHorizonalState() == MovementStates.WALK || playerMovement.GetCurrentHorizonalState() == MovementStates.SPRINT 
 				&& playerMovement.GetCurrentVerticalState() == MovementStates.GROUNDED)
 		{
 			distTraveled += player.linearVelocity.magnitude * Time.deltaTime * 3f;
@@ -41,13 +40,18 @@ public class CameraBobDriver : MonoBehaviour
 			Vector3 targetPos = origin;
 			targetPos += yOffset * Vector3.up;
 			targetPos += xOffset * Vector3.right;
-			
-			camera.localPosition = Vector3.MoveTowards(camera.localPosition, targetPos, Time.deltaTime * 90f);
+
+			float maxSpeed = playerMovement.GetCurrentHorizonalState().MaxSpeed;
+			Debug.Log(acceleration + ", Total = " + (Time.deltaTime * (90f * Mathf.Min(acceleration, 1f)) * (player.linearVelocity.magnitude / maxSpeed)));
+			camera.localPosition = Vector3.MoveTowards(camera.localPosition, targetPos, Time.deltaTime * (45f * Mathf.Min(acceleration, 2f)) * (player.linearVelocity.magnitude / maxSpeed));
+
+			acceleration += Time.fixedDeltaTime / 4f;
 		}
 		else
 		{
 			camera.localPosition = Vector3.MoveTowards(camera.localPosition, origin, Time.deltaTime);
 			distTraveled = 0f;
+			acceleration = 0f;
 		}
     }
 

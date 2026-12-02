@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public class DimensionalRemoteItem : HoldableItem
@@ -8,6 +9,8 @@ public class DimensionalRemoteItem : HoldableItem
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+		this.useAction = InputSystem.actions.FindAction("Player/Interact");
+
 		SceneManager.activeSceneChanged += OnSceneChange;
 		GetAllPairedRelativeTeleportsInScene();
     }

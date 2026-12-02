@@ -66,7 +66,7 @@ public class PlayerLookCoordinator : MonoBehaviour
 			lerpedAngles.z = player.transform.eulerAngles.z;
 
 			Quaternion targetRotation = Quaternion.RotateTowards(player.rotation, Quaternion.Euler(lerpedAngles), 1f / turnTime * Time.fixedDeltaTime);
-			player.transform.eulerAngles = lerpedAngles;
+			player.MoveRotation(targetRotation);
 		}
 	}
 

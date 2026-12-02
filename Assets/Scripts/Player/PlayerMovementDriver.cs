@@ -3,6 +3,8 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovementDriver : MonoBehaviour
 {
+	[SerializeField]
+	public Transform playerCamera;
 	InputAction movement;
 	InputAction jump;
 	InputAction crouch;
@@ -83,7 +85,7 @@ public class PlayerMovementDriver : MonoBehaviour
 		//===================================================================REGION HORIZONTAL MOVEMENT===================================================================\\
 		//Get the target velocity
 		Vector2 input = movement.ReadValue<Vector2>();
-		Vector3 inputDir = (transform.forward * input.y + transform.right * input.x).normalized;
+		Vector3 inputDir = (player.transform.forward * input.y + player.transform.right * input.x).normalized;
 
 		Vector3 targetVel = inputDir * currentHorizontalState.MaxSpeed;
 		
@@ -127,6 +129,13 @@ public class PlayerMovementDriver : MonoBehaviour
 		if (Mathf.Abs(deltaVel.magnitude) > 0.0001)
 		{
 			player.AddForce(deltaVel, ForceMode.VelocityChange);
+		}
+
+		//Synchronize camera and player rotation
+		if (player.transform.rotation.eulerAngles.y != playerCamera.transform.rotation.eulerAngles.y)
+		{
+			Quaternion targetRotation = Quaternion.RotateTowards(player.transform.rotation, Quaternion.Euler(0f, playerCamera.transform.rotation.eulerAngles.y, 0f), Time.fixedDeltaTime * 360f);
+			player.MoveRotation(targetRotation);
 		}
 		//===================================================================REGION HORIZONTAL MOVEMENT===================================================================\\
 		#endregion
@@ -289,7 +298,7 @@ public class PlayerMovementDriver : MonoBehaviour
 		{
 			Gizmos.color = Color.blueViolet;
 			Gizmos.DrawWireCube(player.transform.position - new Vector3(0f, 0.625f, 0f), new Vector3(0.1f, -1.25f, 0.1f));
-			Gizmos.DrawWireCube(player.transform.position + Vector3.ProjectOnPlane(player.linearVelocity, player.transform.right).normalized - new Vector3(0f, 0.625f, 0f), new Vector3(0.1f, -1.25f, 0.1f));
+			Gizmos.DrawWireCube(player.transform.position + Vector3.ProjectOnPlane(player.linearVelocity, player.transform.up).normalized - new Vector3(0f, 0.625f, 0f), new Vector3(0.1f, -1.25f, 0.1f));
 		}
 
 	}

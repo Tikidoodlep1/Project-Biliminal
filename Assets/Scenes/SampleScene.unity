@@ -2392,7 +2392,6 @@ GameObject:
   - component: {fileID: 1511660061}
   - component: {fileID: 1511660064}
   - component: {fileID: 1511660063}
-  - component: {fileID: 1511660062}
   m_Layer: 6
   m_Name: Cylinder
   m_TagString: Untagged
@@ -2415,29 +2414,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1684059002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!136 &1511660062
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1511660060}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.5000001
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
 --- !u!23 &1511660063
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2785,7 +2761,7 @@ Transform:
   m_GameObject: {fileID: 1684058998}
   serializedVersion: 2
   m_LocalRotation: {x: 0.6830127, y: -0.18301274, z: 0.18301274, w: 0.6830127}
-  m_LocalPosition: {x: 23.181, y: 1.24, z: -21.049}
+  m_LocalPosition: {x: 23.181, y: 1.227, z: -21.049}
   m_LocalScale: {x: 0.22365, y: 0.6412101, z: 0.090388}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2804,8 +2780,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de8b063531be4924e9459f1834be3732, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DimensionalRemoteItem
-  ItemCooldown: 0.5
+  itemCooldown: 0.15
   preferredFacingDirection: {x: 0, y: 0, z: -1}
+  useAction:
+    m_Name: Use
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 589d4aa9-0c69-4495-8b1e-adcda00003ae
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+    m_Priority: 0
   rb: {fileID: 1684059004}
 --- !u!54 &1684059004
 Rigidbody:
@@ -3137,6 +3123,11 @@ Camera:
   m_CorrespondingSourceObject: {fileID: 6335415924591393286, guid: 931fe2b99a03232468a25f1236c8575b, type: 3}
   m_PrefabInstance: {fileID: 5068535055468356158}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &5068535055468356163 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3361602404382578667, guid: 931fe2b99a03232468a25f1236c8575b, type: 3}
+  m_PrefabInstance: {fileID: 5068535055468356158}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6595171029168493555
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3145,6 +3136,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1149680914192758721, guid: 0f7ff38ba7174944fa8cd3acc2d1928f, type: 3}
+      propertyPath: playerCamera
+      value: 
+      objectReference: {fileID: 5068535055468356163}
     - target: {fileID: 1546660448016463834, guid: 0f7ff38ba7174944fa8cd3acc2d1928f, type: 3}
       propertyPath: m_Name
       value: Player

@@ -1,4 +1,5 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -220,10 +221,12 @@ public class HeldItem : MonoBehaviour
 		}
 
 		Vector3 prefFacing = heldItem.preferredFacingDirection.normalized;
-		Quaternion targetRotation = Quaternion.LookRotation(prefFacing, hand.transform.rotation.eulerAngles);
+		Quaternion targetRotation = Quaternion.LookRotation(heldItem.gameObject.transform.TransformVector(prefFacing), hand.transform.up);
 		heldItem.gameObject.transform.SetParent(hand.transform, true);
 		heldItem.gameObject.transform.SetPositionAndRotation(hand.transform.position, targetRotation);
 
+		heldItem.StartCooldown();
+		
 		//Recalculate sceneContainsHoldableItems
 		//sceneIndex = -999;
 
